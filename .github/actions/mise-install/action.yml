@@ -5,9 +5,9 @@ runs:
   using: composite
   steps:
     - name: Install mise
-      uses: jdx/mise-action@v5.2.8
+      uses: jdx/mise-action@v5.5.0
       with:
-        version: 2026.11.7  # keep in sync with min_version in .mise/config.toml
+        version: 2026.12.0  # keep in sync with min_version in .mise/config.toml
         install: true
         cache: true
 

@@ -127,7 +127,7 @@ service-template/
 ├── .mise/
 │   ├── config.toml            # pinned Python/uv versions, venv (named after repo dir), `enter` hook (uv sync + pre-commit install)
 │   ├── mise.lock              # tool checksums/URLs per platform — `mise lock` after bumping versions
-│   └── tasks/                 # dev, check, fix, test, test-unit, typecheck, build
+│   └── tasks.toml             # dev, check, fix, test, test-unit, typecheck, build
 ├── docs/                      # detail linked from CLAUDE.md: architecture, commands, testing, ci, security
 ├── src/
 │   ├── main.py                # app factory + lifespan
@@ -156,7 +156,7 @@ service-template/
 
 ## Getting Started
 
-**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.11.7+ — see its site for install instructions for your platform.
+**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.12.0+ — see its site for install instructions for your platform.
 
 `cd` into the repo — mise's `enter` hook auto-runs `uv sync` and installs the
 pre-commit hooks. Then:

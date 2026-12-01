@@ -1,6 +1,6 @@
 # api-service-template
 
-![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.14+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.139+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Template-blue) ![Python](https://img.shields.io/badge/Python-3.14+-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-0.165+-009688?logo=fastapi&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white) ![structlog](https://img.shields.io/badge/structlog-JSON%20logging-black) ![License](https://img.shields.io/badge/License-MIT-green)
 
 A FastAPI backend service template. Clone it, delete the example `items`
 resource, and build your actual service in its place — the surrounding
@@ -41,7 +41,7 @@ production-flavored and untouched by the example.
 
 - **Layered architecture** — domain entities, API schemas, repositories, and
   services are cleanly separated; routes stay thin controllers.
-- **Typed configuration** — `pydantic-settings` reads env vars / `.env`,
+- **Typed configuration** — `pydantic-settings` reads env vars (set locally via mise),
   validated at startup.
 - **Structured JSON logging** — `structlog`, with uvicorn's own logs routed
   through the same formatter and one log line per request (method, path,
@@ -126,8 +126,9 @@ service-template/
 ├── .claude/settings.json      # Claude Code permissions allowlist (project-shared, not personal)
 ├── .mise/
 │   ├── config.toml            # pinned Python/uv versions, venv (named after repo dir), `enter` hook (uv sync + pre-commit install)
+│   ├── config.local.toml.example  # local env overrides template (copy to config.local.toml)
 │   ├── mise.lock              # tool checksums/URLs per platform — `mise lock` after bumping versions
-│   └── tasks/                 # dev, check, fix, test, test-unit, typecheck, build
+│   └── tasks.toml             # dev, check, fix, test, test-unit, typecheck, build
 ├── docs/                      # detail linked from CLAUDE.md: architecture, commands, testing, ci, security
 ├── src/
 │   ├── main.py                # app factory + lifespan
@@ -145,7 +146,6 @@ service-template/
 │   ├── unit/                  # fast, isolated per-layer tests
 │   └── integration/           # full HTTP stack via TestClient
 ├── CLAUDE.md                  # guidance for Claude Code / agents (short, links into docs/)
-├── .env.example               # documents Settings fields
 ├── Dockerfile                 # multi-stage, non-root, HEALTHCHECK
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
@@ -156,7 +156,7 @@ service-template/
 
 ## Getting Started
 
-**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.11.7+ — see its site for install instructions for your platform.
+**Prerequisite:** [mise](https://mise.jdx.dev/) 2026.12.0+ — see its site for install instructions for your platform.
 
 `cd` into the repo — mise's `enter` hook auto-runs `uv sync` and installs the
 pre-commit hooks. Then:
@@ -175,8 +175,9 @@ The API is available at `http://127.0.0.1:8000`:
 ## Configuration
 
 All configuration is loaded from environment variables via `pydantic-settings`
-(`src/core/config.py`). See `.env.example` for a ready-to-copy template — all
-fields have defaults, so `.env` is optional.
+(`src/core/config.py`). Locally, mise sets them: copy `.mise/config.local.toml.example`
+to `.mise/config.local.toml` (gitignored) to override any — all fields have
+defaults, so it's optional.
 
 | Variable | Default | Description |
 |---|---|---|

@@ -28,7 +28,16 @@ def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging(settings)
 
-    app = FastAPI(title=settings.app_name, lifespan=lifespan)
+    # Docs are off unless ENABLE_DOCS is set (on locally via .mise/config.toml),
+    # so services copied from this template don't expose them by accident.
+    # Hiding openapi.json too keeps the schema private.
+    app = FastAPI(
+        title=settings.app_name,
+        lifespan=lifespan,
+        docs_url="/docs" if settings.enable_docs else None,
+        redoc_url="/redoc" if settings.enable_docs else None,
+        openapi_url="/openapi.json" if settings.enable_docs else None,
+    )
     app.state.item_repository = InMemoryItemRepository()
 
     register_exception_handlers(app)

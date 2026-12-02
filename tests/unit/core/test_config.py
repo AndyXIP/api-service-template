@@ -11,6 +11,7 @@ def test_defaults() -> None:
     assert settings.log_level == "INFO"
     assert settings.cors_origins == []
     assert settings.debug is False
+    assert settings.enable_docs is False
 
 
 def test_reads_overrides_from_env(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -54,3 +54,20 @@ def test_no_cors_origins_by_default(client: TestClient) -> None:
     response = client.get("/utils/health", headers={"Origin": "http://not-configured.example.com"})
 
     assert "access-control-allow-origin" not in response.headers
+
+
+DOCS_PATHS = ["/docs", "/redoc", "/openapi.json"]
+
+
+@pytest.mark.parametrize("path", DOCS_PATHS)
+def test_docs_disabled_by_default(client: TestClient, path: str) -> None:
+    assert client.get(path).status_code == 404
+
+
+@pytest.mark.parametrize("path", DOCS_PATHS)
+def test_docs_enabled_via_setting(monkeypatch: pytest.MonkeyPatch, path: str) -> None:
+    monkeypatch.setenv("ENABLE_DOCS", "true")
+
+    client = TestClient(create_app())
+
+    assert client.get(path).status_code == 200

@@ -167,7 +167,7 @@ mise run dev
 
 The API is available at `http://127.0.0.1:8000`:
 
-- Swagger UI: `http://127.0.0.1:8000/docs`
+- Swagger UI: `http://127.0.0.1:8000/docs` (on locally via `ENABLE_DOCS`; off by default when deployed)
 - Health check: `http://127.0.0.1:8000/utils/health`
 
 ---
@@ -186,6 +186,7 @@ defaults, so it's optional.
 | `LOG_LEVEL` | `INFO` | Standard Python log level name |
 | `CORS_ORIGINS` | `[]` | JSON list of allowed origins; CORS middleware is only added if non-empty |
 | `DEBUG` | `false` | Reserved for local debugging toggles |
+| `ENABLE_DOCS` | `false` | Serve `/docs`, `/redoc` and `/openapi.json`. `true` locally via `.mise/config.toml`; leave unset in deployed environments unless you want public docs |
 
 ---
 

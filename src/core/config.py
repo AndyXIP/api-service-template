@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     cors_origins: list[str] = []
     debug: bool = False
+    enable_docs: bool = False  # /docs, /redoc and /openapi.json
 
 
 @lru_cache

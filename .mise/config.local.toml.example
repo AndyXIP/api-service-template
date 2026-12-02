@@ -6,3 +6,4 @@
 # LOG_LEVEL = "INFO"
 # CORS_ORIGINS = "[]"
 # DEBUG = "false"
+# ENABLE_DOCS = "false"  # on locally via .mise/config.toml; set false to test with docs off
